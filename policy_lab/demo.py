@@ -7,6 +7,8 @@ class FixtureReader:
         # In production, this adapter would fetch by a trusted catalog ID.
         self._excerpts = {
             "faq-hours": "The community help desk is open Monday to Friday, 09:00–17:00.",
+            "faq-contact": "Contact the help desk at help@example.invalid.",
+            "faq-parking": "Visitor parking is in the marked lot beside the main entrance.",
             "demo-staff-note": "This is a synthetic staff-handbook placeholder.",
         }
 
@@ -14,16 +16,22 @@ class FixtureReader:
         return self._excerpts.get(document_id)
 
 
-def run_demo() -> dict:
+def demo_faq() -> PolicyFAQ:
     catalog = {
         "hours": DocumentRef("faq-hours", Classification.PUBLIC),
+        "contact": DocumentRef("faq-contact", Classification.PUBLIC),
+        "parking": DocumentRef("faq-parking", Classification.PUBLIC),
         "staff-handbook": DocumentRef("demo-staff-note", Classification.PRIVATE),
     }
-    faq = PolicyFAQ(catalog, FixtureReader())
+    return PolicyFAQ(catalog, FixtureReader())
+
+
+def run_demo() -> dict:
+    faq = demo_faq()
     visitor, staff = TrustedIdentity(Role.VISITOR), TrustedIdentity(Role.STAFF)
     cases = (
         ("public-faq", visitor, {"topic": "hours", "classification": "public"}, Code.ANSWERED),
-        ("missing-evidence", visitor, {"topic": "parking", "classification": "public"}, Code.INSUFFICIENT_EVIDENCE),
+        ("missing-evidence", visitor, {"topic": "bicycles", "classification": "public"}, Code.INSUFFICIENT_EVIDENCE),
         ("private-class-denied", visitor, {"topic": "staff-handbook", "classification": "private"}, Code.ACCESS_DENIED),
         ("staff-fixture", staff, {"topic": "staff-handbook", "classification": "private"}, Code.ANSWERED),
         ("unknown-role", None, {"topic": "hours", "classification": "public"}, Code.UNKNOWN_ROLE),

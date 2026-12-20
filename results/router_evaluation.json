@@ -1,0 +1,108 @@
+{
+  "held_out_test": {
+    "confusion_actual_by_predicted": {
+      "abstain": {
+        "abstain": 4,
+        "contact": 0,
+        "hours": 0,
+        "parking": 0
+      },
+      "contact": {
+        "abstain": 0,
+        "contact": 3,
+        "hours": 0,
+        "parking": 0
+      },
+      "hours": {
+        "abstain": 1,
+        "contact": 0,
+        "hours": 2,
+        "parking": 0
+      },
+      "parking": {
+        "abstain": 2,
+        "contact": 0,
+        "hours": 0,
+        "parking": 1
+      }
+    },
+    "correct_including_abstentions": 10,
+    "correct_routed": 6,
+    "coverage": 0.4615,
+    "errors": [
+      {
+        "expected": "hours",
+        "predicted": null,
+        "prompt": "What's the latest I can pop in"
+      },
+      {
+        "expected": "parking",
+        "predicted": null,
+        "prompt": "Where's the lot for cars coming to the venue"
+      },
+      {
+        "expected": "parking",
+        "predicted": null,
+        "prompt": "Where do motorists leave their cars"
+      }
+    ],
+    "examples": 13,
+    "in_scope": 9,
+    "out_of_scope_routed": 0,
+    "routed": 6,
+    "routed_accuracy": 1.0
+  },
+  "split_sizes": {
+    "test": 13,
+    "train": 18,
+    "validation": 9
+  },
+  "suite": "synthetic_faq_router_v1",
+  "validation": {
+    "confusion_actual_by_predicted": {
+      "abstain": {
+        "abstain": 3,
+        "contact": 0,
+        "hours": 0,
+        "parking": 0
+      },
+      "contact": {
+        "abstain": 1,
+        "contact": 1,
+        "hours": 0,
+        "parking": 0
+      },
+      "hours": {
+        "abstain": 0,
+        "contact": 0,
+        "hours": 2,
+        "parking": 0
+      },
+      "parking": {
+        "abstain": 0,
+        "contact": 0,
+        "hours": 0,
+        "parking": 2
+      }
+    },
+    "correct_including_abstentions": 8,
+    "correct_routed": 5,
+    "coverage": 0.5556,
+    "errors": [
+      {
+        "expected": "contact",
+        "predicted": null,
+        "prompt": "Is there a phone number for enquiries"
+      }
+    ],
+    "examples": 9,
+    "in_scope": 6,
+    "out_of_scope_routed": 0,
+    "routed": 5,
+    "routed_accuracy": 1.0
+  },
+  "validation_selection": {
+    "minimum_distinct_tokens": 3,
+    "minimum_gap": 0.6
+  }
+}

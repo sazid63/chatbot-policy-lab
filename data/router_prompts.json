@@ -1,0 +1,168 @@
+{
+  "train": [
+    [
+      "What are the help desk opening hours",
+      "hours"
+    ],
+    [
+      "When does the information desk close",
+      "hours"
+    ],
+    [
+      "Is the counter open on Fridays",
+      "hours"
+    ],
+    [
+      "Tell me the weekday schedule",
+      "hours"
+    ],
+    [
+      "Give the office closing time",
+      "hours"
+    ],
+    [
+      "What days is visitor service available",
+      "hours"
+    ],
+    [
+      "Where can I park my car",
+      "parking"
+    ],
+    [
+      "Is there a visitor car park",
+      "parking"
+    ],
+    [
+      "Does the venue have parking spaces",
+      "parking"
+    ],
+    [
+      "Where is the nearest parking lot",
+      "parking"
+    ],
+    [
+      "Can I leave my vehicle at the entrance",
+      "parking"
+    ],
+    [
+      "Tell me about the parking garage",
+      "parking"
+    ],
+    [
+      "What is the help desk phone number",
+      "contact"
+    ],
+    [
+      "How do I contact the office",
+      "contact"
+    ],
+    [
+      "Give me the email address",
+      "contact"
+    ],
+    [
+      "Can I reach the service team by phone",
+      "contact"
+    ],
+    [
+      "Who can I call for support",
+      "contact"
+    ],
+    [
+      "Where should I send an email inquiry",
+      "contact"
+    ]
+  ],
+  "validation": [
+    [
+      "Does the office open during the week",
+      "hours"
+    ],
+    [
+      "What time does visitor service close today",
+      "hours"
+    ],
+    [
+      "Are there parking spaces near the entrance",
+      "parking"
+    ],
+    [
+      "Can people park in the garage",
+      "parking"
+    ],
+    [
+      "Is there a phone number for enquiries",
+      "contact"
+    ],
+    [
+      "Can I email the support team",
+      "contact"
+    ],
+    [
+      "Do you sell gift cards",
+      null
+    ],
+    [
+      "I left an umbrella in the lobby",
+      null
+    ],
+    [
+      "Can I book a conference room",
+      null
+    ]
+  ],
+  "test": [
+    [
+      "What are your closing hours on weekdays",
+      "hours"
+    ],
+    [
+      "What's the opening time for the visitor counter",
+      "hours"
+    ],
+    [
+      "What's the latest I can pop in",
+      "hours"
+    ],
+    [
+      "Where's the lot for cars coming to the venue",
+      "parking"
+    ],
+    [
+      "Does the car park have spaces for visitors",
+      "parking"
+    ],
+    [
+      "Where do motorists leave their cars",
+      "parking"
+    ],
+    [
+      "What's the right email for the office team",
+      "contact"
+    ],
+    [
+      "Could you share a support phone number",
+      "contact"
+    ],
+    [
+      "Who should I get in touch with",
+      "contact"
+    ],
+    [
+      "Please recommend a nearby bakery",
+      null
+    ],
+    [
+      "Is there an admission fee for the museum",
+      null
+    ],
+    [
+      "Does the office sell event tickets",
+      null
+    ],
+    [
+      "Can I change the time for my tour",
+      null
+    ]
+  ]
+}

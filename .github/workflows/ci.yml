@@ -19,3 +19,5 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: python -m unittest discover -s tests -v
       - run: python -m policy_lab --check results/reference.json
+      - run: python -m scripts.train_router --check
+      - run: python -m policy_lab --ask 'Could you share a support phone number?'
