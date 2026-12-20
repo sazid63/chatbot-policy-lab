@@ -1,5 +1,21 @@
 # Chatbot Policy Lab
 
+[![GitHub Actions](https://github.com/sazid63/chatbot-policy-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/sazid63/chatbot-policy-lab/actions/workflows/ci.yml)
+
+## Recruiter walkthrough
+
+**Protect the data boundary before generating an answer.** A public request receives a cited excerpt. A visitor requesting private material is denied before the evidence adapter is called. Unsupported answers abstain.
+
+- **Evidence:** 13 automated tests and six verified outcomes. [Open the recorded results](results/reference.json).
+- **Reproduce:** \`python -m policy_lab --check results/reference.json\`
+- **Control tested:** The demonstration uses a deterministic FAQ adapter, not an LLM. It validates the authorization contract, not prompt-injection resistance.
+
+\`\`\`text
+Trusted identity + request → policy and catalog → evidence adapter → cited answer or abstention
+\`\`\`
+
+**Related projects:** [model-intake-scanner](https://github.com/sazid63/model-intake-scanner) · [restricted-task-agent](https://github.com/sazid63/restricted-task-agent).
+
 An offline, deterministic FAQ reference showing where a chatbot should decide **whether it may read a document**. The demo uses six synthetic scenarios. There is no LLM, network request, model score, or security benchmark.
 
 ## Run
