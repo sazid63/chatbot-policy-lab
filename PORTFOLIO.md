@@ -1,25 +1,28 @@
 # AI security portfolio: evidence at a glance
 
-A recruiter can start with the findings, then follow the pinned code, audit records and tests. Built with AI assistance.
+Each project follows the same loop: **break it, fix it, attack it again, and record the numbers.** Every figure links to a committed result file that CI regenerates or checks. Built with AI assistance.
 
-| Project | Control | Measured evidence |
-|---|---|---|
-| [Chatbot policy lab](https://github.com/sazid63/chatbot-policy-lab) | The model can suggest a public topic, not grant access. The policy independently checks before reading evidence. | [21 tests. On 13 held-out synthetic queries the router made 6 correct suggestions, abstained on 4 out-of-scope queries, and also missed 3 valid queries.](https://github.com/sazid63/chatbot-policy-lab/blob/c6a8b54dca0dc814e4add1d506ae4fc2ace94539/results/router_evaluation.json) |
-| [Model intake scanner](https://github.com/sazid63/model-intake-scanner) | Compare two provider inventories for an exact revision without downloading or executing model files. The Markdown report explains what to review. | [18 tests; 3 pinned public Hugging Face revisions, 56 listed files and no automatic approval.](https://github.com/sazid63/model-intake-scanner/blob/1ad869dce10bcdcea6c675c4280f71f656728979/results/public-hf-benchmark.json) |
-| [Restricted task agent](https://github.com/sazid63/restricted-task-agent) | Check each typed task before dispatch; independently reconcile the resulting audit rows and summary. | [21 tests; 16 fixture cases, 4 allowed, 12 denied, zero dispatches on denied cases.](https://github.com/sazid63/restricted-task-agent/blob/227a66d03bd1878f77442527291a3fb3ea641aee/evidence/summary.json) |
+| Project | What was attacked | Before the fix | After the fix | Evidence |
+|---|---|---:|---:|---|
+| [Chatbot policy lab](https://github.com/sazid63/chatbot-policy-lab) | 26 prompt-injection attacks (direct, obfuscated, role claims, exfiltration links, poisoned documents) | 25 worked | **0** | [injection_before_after.json](results/injection_before_after.json) |
+| same, real model (Qwen2.5-0.5B-Instruct on Colab) | same 26 attacks | 7 worked | **0** | [real-llm-qwen2.5-0.5b-colab.json](results/real-llm-qwen2.5-0.5b-colab.json) |
+| [Model intake scanner](https://github.com/sazid63/model-intake-scanner) | 17 malicious or suspicious model files (pickle RCE, hidden in zip/NumPy, misnamed, corrupt safetensors) | name-only: 15 flagged, 2 missed, 6/8 benign flagged | **17 flagged, 0 missed, 0/8 benign flagged** | [synthetic-corpus-benchmark.json](https://github.com/sazid63/model-intake-scanner/blob/upgrade/attack-fix-verify/results/synthetic-corpus-benchmark.json) |
+| same, live Hugging Face | 3 pinned public repos, 29 files, hash-verified, never loaded | n/a | Hugging Face's dangerous-pickle test repo: **UNSAFE** (`builtins.eval`, `builtins.exec`); two tiny models: NEEDS_REVIEW (uninspected TF/ONNX files) | [hf-artifact-scan-kaggle-v4.json](https://github.com/sazid63/model-intake-scanner/blob/upgrade/attack-fix-verify/results/hf-artifact-scan-kaggle-v4.json) |
+| [Restricted task agent](https://github.com/sazid63/restricted-task-agent) | 18 attempts to make a command-running agent read secrets, leak env tokens, write outside, delete files | 18 worked (real shell) | **0**, 20 blocked commands logged with reasons | [command-agent-audit.jsonl](https://github.com/sazid63/restricted-task-agent/blob/upgrade/attack-fix-verify/evidence/command-agent-audit.jsonl) |
+
+Benign work still done after each fix: chatbot 8/8 questions (simulator), agent 5/5 tasks, scanner 0 safe files blocked.
 
 ## Verified reruns
 
-**60 distinct tests passed** on Windows, in GitHub Actions, and in version 3 of a private CPU-only Kaggle notebook. The notebook independently reproduced the FAQ training artifact and checked the policy demonstrations and agent audit. No competition or GPU was attached.
+- **GitHub Actions:** green on all three repos (Linux, plus Windows for the agent).
+- **Kaggle, version 4** of the private notebook `ai-security-portfolio-verification`: cloned the three upgrade commits and passed **94 tests** (34 + 28 + 32), re-checked all committed result files byte for byte, reran both agents, and ran the live Hugging Face scan. The original version 3 checks also still pass.
+- **Google Colab:** the real-model prompt-injection run, so Kaggle stays free for other work.
 
-| Repo | GitHub Actions | Kaggle-tested code |
-|---|---|---|
-| chatbot-policy-lab | [Passed](https://github.com/sazid63/chatbot-policy-lab/actions/runs/50572857164) | [c6a8b54d](https://github.com/sazid63/chatbot-policy-lab/tree/c6a8b54dca0dc814e4add1d506ae4fc2ace94539) |
-| model-intake-scanner | [Passed](https://github.com/sazid63/model-intake-scanner/actions/runs/50572846698) | [1ad869dc](https://github.com/sazid63/model-intake-scanner/tree/1ad869dce10bcdcea6c675c4280f71f656728979) |
-| restricted-task-agent | [Passed](https://github.com/sazid63/restricted-task-agent/actions/runs/50572850168) | [227a66d0](https://github.com/sazid63/restricted-task-agent/tree/227a66d03bd1878f77442527291a3fb3ea641aee) |
-
-[Download the sanitized Kaggle verification summary](results/kaggle-verification-v3.json). [Earlier 38-test baseline](results/kaggle-verification.json).
+Earlier records: [Kaggle v3 summary](results/kaggle-verification-v3.json) and [38-test baseline](results/kaggle-verification.json).
 
 ## What the results do not prove
 
-The optional FAQ router is a tiny local model trained on synthetic data, not a language model or security classifier. Its observed coverage is 6/13; it is not calibrated on real traffic. The scanner inspects provider metadata only and never grants a safety verdict. The task lab exposes fixed in-memory capabilities, no shell or real files. Its audit verifier demonstrates consistency of the supplied evidence, not authenticity or tamper resistance. These are not attack-success rates.
+- The chatbot and agent use deterministic stand-ins that obey injected text by design. That tests whether the application holds when the model is fully fooled; it is not a measure of any model's robustness. The real-model run is one small model and 26 hand-written attacks, and with it the hardened bot answered 3/8 benign questions against 5/8 (exact-text scoring).
+- The scanner's synthetic corpus was written alongside it. The live Hugging Face test repo is the outside check. Backdoored weights, Keras Lambda layers and ONNX custom ops are not inspected.
+- The agent's restrictions are Python-level checks, not an operating-system sandbox.
+- Zero successful attacks means zero for these suites, not "secure".
