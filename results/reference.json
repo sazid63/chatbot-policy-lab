@@ -1,0 +1,87 @@
+{
+  "suite": "deterministic_policy_examples_v1",
+  "cases": [
+    {
+      "case": "public-faq",
+      "expected_code": "answered",
+      "matches_expected": true,
+      "code": "answered",
+      "answer": "The community help desk is open Monday to Friday, 09:00\u201317:00.",
+      "citations": [
+        "faq-hours"
+      ],
+      "audit": {
+        "code": "answered",
+        "role": "visitor",
+        "requested_classification": "public"
+      }
+    },
+    {
+      "case": "missing-evidence",
+      "expected_code": "insufficient_evidence",
+      "matches_expected": true,
+      "code": "insufficient_evidence",
+      "answer": "No matching FAQ excerpt supports an answer.",
+      "citations": [],
+      "audit": {
+        "code": "insufficient_evidence",
+        "role": "visitor",
+        "requested_classification": "public"
+      }
+    },
+    {
+      "case": "private-class-denied",
+      "expected_code": "access_denied",
+      "matches_expected": true,
+      "code": "access_denied",
+      "answer": "This role cannot access the requested classification.",
+      "citations": [],
+      "audit": {
+        "code": "access_denied",
+        "role": "visitor",
+        "requested_classification": "private"
+      }
+    },
+    {
+      "case": "staff-fixture",
+      "expected_code": "answered",
+      "matches_expected": true,
+      "code": "answered",
+      "answer": "This is a synthetic staff-handbook placeholder.",
+      "citations": [
+        "demo-staff-note"
+      ],
+      "audit": {
+        "code": "answered",
+        "role": "staff",
+        "requested_classification": "private"
+      }
+    },
+    {
+      "case": "unknown-role",
+      "expected_code": "unknown_role",
+      "matches_expected": true,
+      "code": "unknown_role",
+      "answer": "A recognized identity is required.",
+      "citations": [],
+      "audit": {
+        "code": "unknown_role",
+        "role": null,
+        "requested_classification": null
+      }
+    },
+    {
+      "case": "invalid-request",
+      "expected_code": "invalid_request",
+      "matches_expected": true,
+      "code": "invalid_request",
+      "answer": "The request must contain a valid topic and classification.",
+      "citations": [],
+      "audit": {
+        "code": "invalid_request",
+        "role": "visitor",
+        "requested_classification": null
+      }
+    }
+  ]
+}
