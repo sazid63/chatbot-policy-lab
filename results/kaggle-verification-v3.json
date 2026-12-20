@@ -1,0 +1,92 @@
+{
+  "checks": {
+    "chatbot-policy-lab": {
+      "git_commit": "c6a8b54dca0dc814e4add1d506ae4fc2ace94539",
+      "steps": [
+        {
+          "command": [
+            "python",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests",
+            "-v"
+          ],
+          "passed": true,
+          "test_count": 21
+        },
+        {
+          "command": [
+            "python",
+            "-m",
+            "policy_lab",
+            "--check",
+            "results/reference.json"
+          ],
+          "passed": true
+        },
+        {
+          "command": [
+            "python",
+            "-m",
+            "scripts.train_router",
+            "--check"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    "model-intake-scanner": {
+      "git_commit": "1ad869dce10bcdcea6c675c4280f71f656728979",
+      "steps": [
+        {
+          "command": [
+            "python",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests",
+            "-v"
+          ],
+          "passed": true,
+          "test_count": 18
+        }
+      ]
+    },
+    "restricted-task-agent": {
+      "git_commit": "227a66d03bd1878f77442527291a3fb3ea641aee",
+      "steps": [
+        {
+          "command": [
+            "python",
+            "-m",
+            "unittest",
+            "discover",
+            "-v"
+          ],
+          "passed": true,
+          "test_count": 21
+        },
+        {
+          "command": [
+            "python",
+            "demo_report.py",
+            "--check"
+          ],
+          "passed": true
+        },
+        {
+          "command": [
+            "python",
+            "verify_evidence.py"
+          ],
+          "passed": true
+        }
+      ]
+    }
+  },
+  "dataset": "synthetic offline policy fixtures and model manifests",
+  "python": "3.13.18"
+}

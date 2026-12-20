@@ -1,25 +1,25 @@
 # AI security portfolio: evidence at a glance
 
-Three reproducible defensive controls. Start with the control, follow the evidence, and rerun the test.
+A recruiter can start with the findings, then follow the pinned code, audit records and tests. Built with AI assistance.
 
-| Project | Risk addressed | Control | Measured result |
-|---|---|---|---|
-| [Chatbot policy lab](https://github.com/sazid63/chatbot-policy-lab) | A requester must be authorized before evidence is read. Unsupported answers abstain. | Authorization before document access; authoritative classification; closed audit fields. | [6 synthetic decisions; 13 tests; denied requests never call the evidence reader.](https://github.com/sazid63/chatbot-policy-lab/blob/4a09ecc178bc250cf903d44c50145c807d081ff8/results/reference.json) |
-| [Model intake scanner](https://github.com/sazid63/model-intake-scanner) | Loading an unknown model is a supply-chain decision, not a file-extension check. | Compare two provider inventories for an exact revision; flag formats and always require a human decision. | [3 public revisions, 56 listed files; 13 offline tests. No model artifacts loaded.](https://github.com/sazid63/model-intake-scanner/blob/1cb94217d4f8b4529bf99cde6a41677e6cd982f1/results/public-hf-benchmark.json) |
-| [Restricted task agent](https://github.com/sazid63/restricted-task-agent) | Untrusted requests should never directly choose host commands or file paths. | Require a known capability, authorized role, and synthetic fixture ID before dispatch. | [16 synthetic decisions; 4 allowed, 12 denied, zero dispatches for denied cases; 12 tests.](https://github.com/sazid63/restricted-task-agent/blob/651b5ab072532d4e80f725280d36ae20183c9f71/evidence/summary.json) |
-
-## Independent reruns
-
-All 38 distinct unit tests passed on Windows and in a private, CPU-only Kaggle notebook; the notebook also checked both committed demonstration outputs. The notebook was offline and had no competition, credentials, or GPU attached. GitHub Actions passed for all three code snapshots. The links below open the public code at the exact revisions used by the notebook.
-
-| Pipeline | GitHub Actions | Kaggle-tested source |
+| Project | Control | Measured evidence |
 |---|---|---|
-| chatbot-policy-lab | [Passed](https://github.com/sazid63/chatbot-policy-lab/actions/runs/50572191725) | [`4a09ecc1`](https://github.com/sazid63/chatbot-policy-lab/tree/4a09ecc178bc250cf903d44c50145c807d081ff8) |
-| model-intake-scanner | [Passed](https://github.com/sazid63/model-intake-scanner/actions/runs/50572230206) | [`1cb94217`](https://github.com/sazid63/model-intake-scanner/tree/1cb94217d4f8b4529bf99cde6a41677e6cd982f1) |
-| restricted-task-agent | [Passed](https://github.com/sazid63/restricted-task-agent/actions/runs/50572195065) | [`651b5ab0`](https://github.com/sazid63/restricted-task-agent/tree/651b5ab072532d4e80f725280d36ae20183c9f71) |
+| [Chatbot policy lab](https://github.com/sazid63/chatbot-policy-lab) | The model can suggest a public topic, not grant access. The policy independently checks before reading evidence. | [21 tests. On 13 held-out synthetic queries the router made 6 correct suggestions, abstained on 4 out-of-scope queries, and also missed 3 valid queries.](https://github.com/sazid63/chatbot-policy-lab/blob/c6a8b54dca0dc814e4add1d506ae4fc2ace94539/results/router_evaluation.json) |
+| [Model intake scanner](https://github.com/sazid63/model-intake-scanner) | Compare two provider inventories for an exact revision without downloading or executing model files. The Markdown report explains what to review. | [18 tests; 3 pinned public Hugging Face revisions, 56 listed files and no automatic approval.](https://github.com/sazid63/model-intake-scanner/blob/1ad869dce10bcdcea6c675c4280f71f656728979/results/public-hf-benchmark.json) |
+| [Restricted task agent](https://github.com/sazid63/restricted-task-agent) | Check each typed task before dispatch; independently reconcile the resulting audit rows and summary. | [21 tests; 16 fixture cases, 4 allowed, 12 denied, zero dispatches on denied cases.](https://github.com/sazid63/restricted-task-agent/blob/227a66d03bd1878f77442527291a3fb3ea641aee/evidence/summary.json) |
 
-Download the [machine-readable Kaggle test summary](results/kaggle-verification.json). The notebook itself remains private.
+## Verified reruns
 
-## What these numbers do not prove
+**60 distinct tests passed** on Windows, in GitHub Actions, and in version 3 of a private CPU-only Kaggle notebook. The notebook independently reproduced the FAQ training artifact and checked the policy demonstrations and agent audit. No competition or GPU was attached.
 
-The chatbot and task agent use deterministic adapters, not a live LLM. Their fixture counts are not an attack-success rate. The scanner checks named files and provider metadata only; it cannot establish runtime safety or approval, even when no flags are listed. The three live Hugging Face inventories are separate from Kaggle’s offline scanner tests. No Hugging Face model was trained or uploaded for this portfolio.
+| Repo | GitHub Actions | Kaggle-tested code |
+|---|---|---|
+| chatbot-policy-lab | [Passed](https://github.com/sazid63/chatbot-policy-lab/actions/runs/50572857164) | [c6a8b54d](https://github.com/sazid63/chatbot-policy-lab/tree/c6a8b54dca0dc814e4add1d506ae4fc2ace94539) |
+| model-intake-scanner | [Passed](https://github.com/sazid63/model-intake-scanner/actions/runs/50572846698) | [1ad869dc](https://github.com/sazid63/model-intake-scanner/tree/1ad869dce10bcdcea6c675c4280f71f656728979) |
+| restricted-task-agent | [Passed](https://github.com/sazid63/restricted-task-agent/actions/runs/50572850168) | [227a66d0](https://github.com/sazid63/restricted-task-agent/tree/227a66d03bd1878f77442527291a3fb3ea641aee) |
+
+[Download the sanitized Kaggle verification summary](results/kaggle-verification-v3.json). [Earlier 38-test baseline](results/kaggle-verification.json).
+
+## What the results do not prove
+
+The optional FAQ router is a tiny local model trained on synthetic data, not a language model or security classifier. Its observed coverage is 6/13; it is not calibrated on real traffic. The scanner inspects provider metadata only and never grants a safety verdict. The task lab exposes fixed in-memory capabilities, no shell or real files. Its audit verifier demonstrates consistency of the supplied evidence, not authenticity or tamper resistance. These are not attack-success rates.
