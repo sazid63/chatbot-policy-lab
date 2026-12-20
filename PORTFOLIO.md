@@ -14,9 +14,9 @@ All 38 distinct unit tests passed on Windows and in a private, CPU-only Kaggle n
 
 | Pipeline | GitHub Actions | Kaggle-tested source |
 |---|---|---|
-| chatbot-policy-lab | [Passed](https://github.com/sazid63/chatbot-policy-lab/actions/runs/50572191725) | [\`4a09ecc1\`](https://github.com/sazid63/chatbot-policy-lab/tree/4a09ecc178bc250cf903d44c50145c807d081ff8) |
-| model-intake-scanner | [Passed](https://github.com/sazid63/model-intake-scanner/actions/runs/50572230206) | [\`1cb94217\`](https://github.com/sazid63/model-intake-scanner/tree/1cb94217d4f8b4529bf99cde6a41677e6cd982f1) |
-| restricted-task-agent | [Passed](https://github.com/sazid63/restricted-task-agent/actions/runs/50572195065) | [\`651b5ab0\`](https://github.com/sazid63/restricted-task-agent/tree/651b5ab072532d4e80f725280d36ae20183c9f71) |
+| chatbot-policy-lab | [Passed](https://github.com/sazid63/chatbot-policy-lab/actions/runs/50572191725) | [`4a09ecc1`](https://github.com/sazid63/chatbot-policy-lab/tree/4a09ecc178bc250cf903d44c50145c807d081ff8) |
+| model-intake-scanner | [Passed](https://github.com/sazid63/model-intake-scanner/actions/runs/50572230206) | [`1cb94217`](https://github.com/sazid63/model-intake-scanner/tree/1cb94217d4f8b4529bf99cde6a41677e6cd982f1) |
+| restricted-task-agent | [Passed](https://github.com/sazid63/restricted-task-agent/actions/runs/50572195065) | [`651b5ab0`](https://github.com/sazid63/restricted-task-agent/tree/651b5ab072532d4e80f725280d36ae20183c9f71) |
 
 Download the [machine-readable Kaggle test summary](results/kaggle-verification.json). The notebook itself remains private.
 

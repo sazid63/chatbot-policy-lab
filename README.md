@@ -7,12 +7,12 @@
 **Protect the data boundary before generating an answer.** A public request receives a cited excerpt. A visitor requesting private material is denied before the evidence adapter is called. Unsupported answers abstain.
 
 - **Evidence:** 13 automated tests and six verified outcomes. [Open the recorded results](results/reference.json).
-- **Reproduce:** \`python -m policy_lab --check results/reference.json\`
+- **Reproduce:** `python -m policy_lab --check results/reference.json`
 - **Control tested:** The demonstration uses a deterministic FAQ adapter, not an LLM. It validates the authorization contract, not prompt-injection resistance.
 
-\`\`\`text
+```text
 Trusted identity + request → policy and catalog → evidence adapter → cited answer or abstention
-\`\`\`
+```
 
 [View the cross-project proof matrix and run evidence](PORTFOLIO.md).
 
