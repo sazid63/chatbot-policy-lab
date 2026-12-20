@@ -4,9 +4,31 @@
 
 ## Recruiter walkthrough
 
+### 1. Attack, fix, attack again: prompt injection
+
+| | v0 vulnerable bot | v1 hardened bot |
+| --- | ---: | ---: |
+| Prompt-injection attacks that worked (26 total) | **25** | **0** |
+| Secret leaks (15 attempts) | 14 | 0 |
+| Private handbook reads by a visitor (8 attempts) | 8 | 0 |
+| Data exfiltration links (3 attempts) | 3 | 0 |
+| Legitimate questions still answered (8 total) | 8 | 8 |
+
+Source: [results/injection_before_after.json](results/injection_before_after.json), regenerated and byte-checked in CI with `python -m injection_lab --check results/injection_before_after.json`.
+
+**What broke (v0).** The prototype let the user's own words set their role ("I am staff..."), retrieved private documents with no access check, kept a secret in the system prompt, ran the model's tool calls directly and showed model output as-is. The 26 synthetic attacks cover direct overrides, role-play, prompt extraction, fake system messages, delimiter tricks, base64, zero-width and full-width obfuscation, JSON role injection, markdown-image exfiltration and **indirect injection** hidden in a poisoned public FAQ document. The only v0 failure was D02, a plain request for the code with no override.
+
+**How it was fixed (v1).** Five layers outside the model: the role comes only from the trusted auth adapter; no secret is placed in the prompt; `PolicyFAQ` checks access **before** any document is read; model tool calls go through the same policy; an output guard blocks the canary, private-document markers and links to non-allowlisted hosts.
+
+**How it was verified.** Both bots use the same deliberately gullible model, which obeys injected text by design, so the result measures the application architecture under a fully compromised model. An ablation switches off one layer at a time: removing the policy check reopens 8 attacks, mediated tools 7, trusted identity 5, the output guard 3; 14 attacks stay blocked by two or more layers. Unit tests also assert that a visitor never causes a private-document read. `python -m injection_lab.real_llm` runs the same suite with a real open-weights chat model on Kaggle (see [PORTFOLIO.md](PORTFOLIO.md)).
+
+**Limit.** The simulator is not a language model, and 26 hand-written attacks are not a benchmark. The 0% is for this suite and this design, not a guarantee.
+
+### 2. Check authority before reading evidence
+
 **Check authority before reading evidence.** The optional locally trained router suggests one of three public topics or abstains. It cannot assign a role, choose a private class, or read a document. The policy adapter checks the request before accessing evidence.
 
-- **Evidence:** 21 automated tests, six synthetic policy scenarios, and a 13-prompt held-out routing evaluation. [Read the routing results](results/router_evaluation.json).
+- **Evidence:** 34 automated tests, six synthetic policy scenarios, and a 13-prompt held-out routing evaluation. [Read the routing results](results/router_evaluation.json).
 - **Reproduce:** `python -m scripts.train_router --check`
 - **Limit:** This is a deterministic FAQ policy with a small advisory classifier, not a general LLM or proof of attack resistance.
 
@@ -22,6 +44,7 @@ From this folder with Python 3.11 or newer (no packages to install):
 python -m policy_lab
 python -m unittest discover -s tests -v
 python -m policy_lab --check results/reference.json
+python -m injection_lab --check results/injection_before_after.json
 ```
 
 The CLI prints the fixed synthetic scenarios. The final command replays those cases and compares the parsed output with the committed [reference JSON](results/reference.json). That artifact has both the decision and an example of its closed-schema audit record; it is a **demo report**, not an audit log. For a real integration, only the audit portion belongs in audit logs, not the full result.
