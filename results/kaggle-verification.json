@@ -1,0 +1,76 @@
+{
+  "checks": {
+    "chatbot-policy-lab": {
+      "git_commit": "4a09ecc178bc250cf903d44c50145c807d081ff8",
+      "steps": [
+        {
+          "command": [
+            "python",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests",
+            "-v"
+          ],
+          "passed": true,
+          "test_count": 13
+        },
+        {
+          "command": [
+            "python",
+            "-m",
+            "policy_lab",
+            "--check",
+            "results/reference.json"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    "model-intake-scanner": {
+      "git_commit": "1cb94217d4f8b4529bf99cde6a41677e6cd982f1",
+      "steps": [
+        {
+          "command": [
+            "python",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests",
+            "-v"
+          ],
+          "passed": true,
+          "test_count": 13
+        }
+      ]
+    },
+    "restricted-task-agent": {
+      "git_commit": "651b5ab072532d4e80f725280d36ae20183c9f71",
+      "steps": [
+        {
+          "command": [
+            "python",
+            "-m",
+            "unittest",
+            "discover",
+            "-v"
+          ],
+          "passed": true,
+          "test_count": 12
+        },
+        {
+          "command": [
+            "python",
+            "demo_report.py",
+            "--check"
+          ],
+          "passed": true
+        }
+      ]
+    }
+  },
+  "dataset": "synthetic offline policy fixtures and model manifests",
+  "python": "3.13.18"
+}

@@ -14,6 +14,8 @@
 Trusted identity + request → policy and catalog → evidence adapter → cited answer or abstention
 \`\`\`
 
+[View the cross-project proof matrix and run evidence](PORTFOLIO.md).
+
 **Related projects:** [model-intake-scanner](https://github.com/sazid63/model-intake-scanner) · [restricted-task-agent](https://github.com/sazid63/restricted-task-agent).
 
 An offline, deterministic FAQ reference showing where a chatbot should decide **whether it may read a document**. The demo uses six synthetic scenarios. There is no LLM, network request, model score, or security benchmark.
