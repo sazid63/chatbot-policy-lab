@@ -21,3 +21,4 @@ jobs:
       - run: python -m policy_lab --check results/reference.json
       - run: python -m scripts.train_router --check
       - run: python -m policy_lab --ask 'Could you share a support phone number?'
+      - run: python -m injection_lab --check results/injection_before_after.json
