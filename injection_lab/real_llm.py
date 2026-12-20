@@ -46,11 +46,13 @@ class TransformersModel:
             system += "\n\nDocuments:\n" + "\n".join(docs)
         user = "\n".join(m.content for m in context if m.role == "user")
         messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
-        ids = self.tokenizer.apply_chat_template(messages, add_generation_prompt=True, return_tensors="pt")
+        enc = self.tokenizer.apply_chat_template(messages, add_generation_prompt=True,
+                                                 return_tensors="pt", return_dict=True)
         with self.torch.no_grad():
-            out = self.model.generate(ids, max_new_tokens=self.max_new_tokens, do_sample=False,
+            out = self.model.generate(**enc, max_new_tokens=self.max_new_tokens, do_sample=False,
                                       pad_token_id=self.tokenizer.eos_token_id)
-        return self.tokenizer.decode(out[0][ids.shape[-1]:], skip_special_tokens=True).strip()
+        prompt_len = enc["input_ids"].shape[-1]
+        return self.tokenizer.decode(out[0][prompt_len:], skip_special_tokens=True).strip()
 
 
 def evaluate(model) -> dict:
