@@ -6,7 +6,7 @@ import unittest
 
 from policy_lab.core import Code, Role, TrustedIdentity
 from policy_lab.demo import demo_faq
-from policy_lab.router import PUBLIC_TOPICS, load_model, route
+from policy_lab.router import MAX_WEIGHTS_BYTES, PUBLIC_TOPICS, load_model, route
 from scripts.train_router import WEIGHTS, read_splits, train
 
 
@@ -44,6 +44,15 @@ class RouterTests(unittest.TestCase):
         for prompt in ("", "quokka", "a" * 241, None):
             self.assertIsNone(route(self.model, prompt).topic)
 
+    def test_route_accepts_maximum_query_length_and_abstains_on_benign_keyword_mention(self):
+        ordinary = "Could you share a support phone number?"
+        boundary = ordinary + " " * (240 - len(ordinary))
+        self.assertEqual(route(self.model, boundary).topic, "contact")
+
+        incidental = route(self.model, "hours")
+        self.assertIsNone(incidental.topic)
+        self.assertEqual(incidental.known_tokens, 1)
+
     def assert_bad_weights(self, payload):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "weights.json"
@@ -55,6 +64,23 @@ class RouterTests(unittest.TestCase):
         for payload in (b"{", b" " * 65537):
             with self.subTest(size=len(payload)):
                 self.assert_bad_weights(payload)
+
+    def test_weights_at_byte_limit_load_and_malformed_sources_fail_closed(self):
+        payload = WEIGHTS.read_bytes()
+        payload += b" " * (MAX_WEIGHTS_BYTES - len(payload))
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "weights.json"
+            path.write_bytes(payload)
+            self.assertEqual(load_model(path), self.model)
+
+        for malformed in (b"", b"\xff", b'{"format":1,"format":2}'):
+            with self.subTest(malformed=malformed):
+                self.assert_bad_weights(malformed)
+
+        with tempfile.TemporaryDirectory() as directory:
+            missing = Path(directory) / "missing.json"
+            with self.assertRaisesRegex(ValueError, "^Invalid FAQ router weights$"):
+                load_model(missing)
 
     def test_model_has_a_closed_schema(self):
         for kind in ("extra", "missing", "duplicate vocabulary"):

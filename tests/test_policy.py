@@ -2,7 +2,9 @@ import json
 from pathlib import Path
 import unittest
 
-from policy_lab.core import Classification, Code, DocumentRef, PolicyFAQ, Role, TrustedIdentity
+from policy_lab.core import (
+    MAX_EXCERPT, Classification, Code, DocumentRef, PolicyFAQ, Role, TrustedIdentity,
+)
 from policy_lab.demo import run_demo
 
 
@@ -100,6 +102,13 @@ class PolicyTests(unittest.TestCase):
                 self.assertIs(result.code, Code.INSUFFICIENT_EVIDENCE)
                 self.assertEqual(result.citations, ())
 
+    def test_excerpt_at_size_limit_is_returned_verbatim(self):
+        self.reader.value = "x" * MAX_EXCERPT
+        result = self.faq.answer(self.visitor, self.hours)
+        self.assertIs(result.code, Code.ANSWERED)
+        self.assertEqual(result.answer, self.reader.value)
+        self.assertEqual(result.citations, ("faq-hours",))
+
     def test_reader_io_failure_does_not_expose_exception(self):
         self.reader.error = OSError("private adapter path")
         result = self.faq.answer(self.visitor, self.hours)
@@ -113,6 +122,18 @@ class PolicyTests(unittest.TestCase):
     def test_invalid_catalog_classification_rejected(self):
         with self.assertRaises(ValueError):
             PolicyFAQ({"hours": DocumentRef("faq-hours", "public")}, self.reader)
+
+    def test_maximum_length_catalog_identifiers_are_accepted(self):
+        topic = "a" * 64
+        document_id = "b" * 64
+        faq = PolicyFAQ(
+            {topic: DocumentRef(document_id, Classification.PUBLIC)}, self.reader
+        )
+        result = faq.answer(
+            self.visitor, {"topic": topic, "classification": "public"}
+        )
+        self.assertIs(result.code, Code.ANSWERED)
+        self.assertEqual(self.reader.reads, [document_id])
 
     def test_demo_matches_committed_snapshot(self):
         snapshot = Path(__file__).resolve().parents[1] / "results" / "reference.json"
